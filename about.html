@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | ANI Talent</title>
+<meta name="description" content="Learn about ANI Talent and the creator-first standard behind our talent management and brand partnerships.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#fbf8f4;color:#1d1712;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
+::selection{background:oklch(0.80 0.14 62);color:#1d1712}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" onMouseMove="{{ onMove }}" style="position:relative;min-height:100vh;overflow:hidden;background:#fbf8f4">
+
+  <header style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px, calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(255,255,255,0.65);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(29,23,18,0.08)">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-0.02em;font-size:18px;flex-shrink:0;white-space:nowrap">
+      <img src="brand/logo.png" alt="ANI Talent" style="height:40px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+    <nav style="display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;color:#6e635a;white-space:nowrap;overflow:hidden;min-width:0">
+      <a href="index.html" style="color:#6e635a">Home</a>
+      <a href="About Us.dc.html" style="color:#1d1712;font-weight:500">About Us</a>
+      <a href="Contact.dc.html" style="color:#6e635a">Contact Us</a>
+    </nav>
+    </sc-if>
+    <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
+    <a href="Contact.dc.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-size:14px;font-weight:500;white-space:nowrap;flex-shrink:0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Contact Us <span style="font-family:'Geist Mono'">→</span></a>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);background:#ffffff;color:#1d1712;font:inherit;font-size:14px;font-weight:500;cursor:pointer;flex-shrink:0">{{ menuLabel }}</button>
+    </sc-if>
+    </div>
+  </header>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:45;background:rgba(251,248,244,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;padding:120px 24px 32px">
+      <nav style="display:grid;gap:4px">
+        <a href="index.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">Home</a>
+        <a href="index.html#brands" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">Brands</a>
+        <a href="About Us.dc.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">About Us</a>
+        <a href="Contact.dc.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1);font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">Contact Us</a>
+      </nav>
+      <div style="display:grid;gap:6px;font-size:15px;color:#6e635a"><span style="font-family:'Geist Mono';font-size:12px;letter-spacing:0.06em;color:#8a7e73">GENERAL QUESTIONS</span><a href="mailto:hello@anitalent.com" style="font-size:20px;font-weight:500">hello@anitalent.com</a><span>Florida, USA</span></div>
+    </div>
+  </sc-if>
+
+  <section style="position:relative;min-height:88vh;display:grid;align-items:end;padding:clamp(120px,16vw,160px) 20px clamp(48px,8vw,80px);overflow:hidden">
+    <div ref="{{ orbA }}" style="position:absolute;right:8%;top:16%;width:clamp(220px,30vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%, #ffffff 0%, oklch(0.86 0.11 62) 35%, oklch(0.72 0.17 50) 80%);box-shadow:0 40px 120px oklch(0.75 0.15 55 / .35), inset -30px -40px 80px oklch(0.62 0.17 45 / .45);will-change:transform"></div>
+    <div ref="{{ orbB }}" style="position:absolute;right:38%;top:58%;width:clamp(70px,8vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%, #ffffff 0%, oklch(0.88 0.09 65) 45%, oklch(0.74 0.15 52) 100%);box-shadow:0 20px 60px oklch(0.75 0.15 55 / .3);will-change:transform"></div>
+    <div ref="{{ orbC }}" style="position:absolute;right:4%;top:66%;width:clamp(40px,5vw,72px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%, #ffffff, oklch(0.80 0.14 62));will-change:transform"></div>
+    <div style="position:relative;max-width:1240px;margin:0 auto;width:100%">
+      <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:24px">ABOUT US</div>
+      <h1 style="margin:0;font-weight:500;font-size:clamp(44px,10vw,160px);line-height:0.88;letter-spacing:-0.055em;max-width:1000px">Let's build something <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-0.03em;color:oklch(0.62 0.17 48)">together.</span></h1>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:80px 24px 120px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;border-top:1px solid rgba(29,23,18,0.1)">
+    <div data-reveal="1">
+      <div style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);letter-spacing:0.08em;margin-bottom:20px">ABOUT ANI TALENT</div>
+      <h2 style="margin:0;font-size:clamp(34px,4vw,56px);font-weight:500;letter-spacing:-0.04em;line-height:1.02;text-wrap:balance">ANI Talent was built for the modern creator economy.</h2>
+    </div>
+    <div data-reveal="1" style="display:grid;gap:20px;font-size:17px;line-height:1.65;color:#4a4038;text-wrap:pretty">
+      <p style="margin:0">Today’s creators are more than influencers, they’re brands, businesses, and communities. At the same time, brands are looking for more than just reach. They want strategic partnerships, authentic storytelling, and campaigns that actually connect with audiences.</p>
+      <p style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-0.03em;color:#1d1712;font-weight:500">That’s where ANI Talent comes in.</p>
+      <p style="margin:0">We help creators and brands navigate the business side of influencer marketing with structure, strategy, and professionalism. From partnerships and negotiations to campaign management and brand communication, we handle the moving pieces behind the scenes to create collaborations that are smooth, intentional, and effective for everyone involved.</p>
+      <p style="margin:0">We’re intentional about the creators we represent and the brands we work with. Our focus is on building long-term partnerships that align naturally, execute professionally, and create real value on both sides.</p>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 24px 140px">
+    <h2 data-reveal="1" style="margin:0 0 48px;font-size:clamp(40px,5.5vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:0.95">Our <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">approach</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px">
+      <sc-for list="{{ approach }}" as="a" hint-placeholder-count="4">
+        <div data-reveal="1" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="min-height:320px;border-radius:28px;padding:30px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);display:flex;flex-direction:column;justify-content:space-between;gap:32px;transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-family:'Geist Mono';font-size:12px;color:#8a7e73">{{ a.n }}</span>
+            <span style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #ffffff, oklch(0.80 0.14 62))"></span>
+          </div>
+          <div>
+            <div style="font-size:26px;font-weight:500;letter-spacing:-0.03em;line-height:1.08;white-space:pre-line">{{ a.title }}</div>
+            <p style="margin:14px 0 0;color:#6e635a;line-height:1.5">{{ a.body }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;margin:0 0 120px;border-top:1px solid rgba(29,23,18,0.1)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));min-height:clamp(420px,46vw,600px)">
+      <div data-reveal="1" style="position:relative;overflow:hidden;background:#efe4d8;min-height:360px"><img src="photos/creators.png" alt="" data-parallax="1" style="position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;display:block"></div>
+      <div style="display:grid;align-content:center;padding:clamp(40px,6vw,96px) clamp(24px,6vw,96px);background:#fbf8f4">
+        <div data-reveal="1" style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:18px">WHAT WE DO</div>
+        <h3 data-reveal="1" style="margin:0 0 28px;font-size:clamp(34px,4vw,60px);font-weight:500;letter-spacing:-0.045em;line-height:0.98"><span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">For creators,</span> we manage:</h3>
+        <div data-reveal="1" style="display:grid">
+          <sc-for list="{{ forCreators }}" as="c" hint-placeholder-count="5">
+            <div style-hover="padding-left:12px" style="display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(29,23,18,0.12);font-size:19px;letter-spacing:-0.02em;transition:padding .3s"><span style="width:8px;height:8px;transform:rotate(45deg);background:oklch(0.80 0.14 62);flex-shrink:0"></span>{{ c }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));min-height:clamp(420px,46vw,600px)">
+      <div data-reveal="1" style="position:relative;overflow:hidden;background:#efe4d8;min-height:360px;order:{{ revOrder }}"><img src="photos/brands.png" alt="" data-parallax="1" style="position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;display:block"></div>
+      <div style="display:grid;align-content:center;padding:clamp(40px,6vw,96px) clamp(24px,6vw,96px);background:#ffffff">
+        <div data-reveal="1" style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:18px">WHAT WE DO</div>
+        <h3 data-reveal="1" style="margin:0 0 28px;font-size:clamp(34px,4vw,60px);font-weight:500;letter-spacing:-0.045em;line-height:0.98"><span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">For brands,</span> we provide:</h3>
+        <div data-reveal="1" style="display:grid">
+          <sc-for list="{{ forBrands }}" as="c" hint-placeholder-count="4">
+            <div style-hover="padding-left:12px" style="display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(29,23,18,0.12);font-size:19px;letter-spacing:-0.02em;transition:padding .3s"><span style="width:8px;height:8px;transform:rotate(45deg);background:oklch(0.80 0.14 62);flex-shrink:0"></span>{{ c }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));min-height:clamp(420px,46vw,600px)">
+      <div data-reveal="1" style="position:relative;overflow:hidden;background:#efe4d8;min-height:360px"><img src="photos/standard.png" alt="" data-parallax="1" style="position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;display:block"></div>
+      <div style="display:grid;align-content:center;padding:clamp(40px,6vw,96px) clamp(24px,6vw,96px);background:#fbf8f4">
+        <div data-reveal="1" style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:18px">WHAT WE DO</div>
+        <h3 data-reveal="1" style="margin:0 0 28px;font-size:clamp(34px,4vw,60px);font-weight:500;letter-spacing:-0.045em;line-height:0.98"><span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">The ANI Talent</span> Standard</h3>
+        <div data-reveal="1" style="display:grid">
+          <sc-for list="{{ standard }}" as="c" hint-placeholder-count="3">
+            <div style-hover="padding-left:12px" style="display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(29,23,18,0.12);font-size:19px;letter-spacing:-0.02em;transition:padding .3s"><span style="width:8px;height:8px;transform:rotate(45deg);background:oklch(0.80 0.14 62);flex-shrink:0"></span>{{ c }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;padding:0 16px 16px">
+    <div data-reveal="1" style="position:relative;overflow:hidden;border-radius:36px;background:oklch(0.80 0.14 62);color:#1d1712;padding:clamp(48px,7vw,104px) clamp(24px,6vw,96px);display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap">
+      <div style="position:absolute;right:-10%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.55), transparent 60%);filter:blur(30px)"></div>
+      <h2 style="position:relative;margin:0;font-size:clamp(38px,7vw,112px);font-weight:500;letter-spacing:-0.055em;line-height:0.9">Discover who we are<br>and what <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400">drives us.</span></h2>
+      <a href="Contact.dc.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="position:relative;display:inline-flex;align-items:center;gap:10px;padding:20px 30px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-weight:500;font-size:17px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Contact Us <span style="font-family:'Geist Mono'">↗</span></a>
+    </div>
+    <footer style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:48px 16px 28px;font-size:14px;color:#6e635a">
+      <div style="display:grid;gap:6px"><span style="color:#1d1712;font-weight:600">ANITalent  - Influencer Talent Management Agency</span><span>Florida, USA</span></div>
+      <div style="display:grid;gap:6px"><span style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.06em">GENERAL QUESTIONS</span><a href="mailto:hello@anitalent.com" style="font-size:18px">hello@anitalent.com</a></div>
+      <div style="display:flex;gap:24px;align-items:end;justify-content:flex-end;font-family:'Geist Mono';font-size:12px"><span>© 2026 ANI Talent</span></div>
+    </footer>
+  </section>
+
+  <div style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0.05;mix-blend-mode:multiply;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  uiState = { mobile: typeof innerWidth !== 'undefined' && innerWidth < 760, menu: false };
+  uiMount() { this.onRz = () => { const m = innerWidth < 760; if (m !== this.uiState.mobile) { this.uiState.mobile = m; if (!m) this.uiState.menu = false; this.forceUpdate(); } }; addEventListener('resize', this.onRz); }
+  uiVals() { const u = this.uiState; return {
+    mobile: u.mobile, desktop: !u.mobile, menuOpen: u.menu, menuLabel: u.menu ? 'Close' : 'Menu',
+    toggleMenu: () => { u.menu = !u.menu; this.forceUpdate(); }, closeMenu: () => { u.menu = false; this.forceUpdate(); },
+    revOrder: u.mobile ? 0 : 1, bentoSpan: u.mobile ? 'auto' : 'span 2' }; }
+  renderVals() { return { ...this.baseVals(), ...this.uiVals() }; }
+  rootRef = React.createRef(); orbA = React.createRef(); orbB = React.createRef(); orbC = React.createRef();
+  mouse = { x: 0, y: 0 };
+  componentDidMount() {
+    this.uiMount();
+    const els = this.rootRef.current.querySelectorAll('[data-reveal]');
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.translate = '0 0'; this.io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    els.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.style.opacity = 0; el.style.translate = '0 40px';
+      el.style.transition = (el.style.transition ? el.style.transition + ',' : '') + 'opacity .9s cubic-bezier(.2,.8,.2,1), translate .9s cubic-bezier(.2,.8,.2,1)';
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      this.io.observe(el);
+    });
+    const loop = t => {
+      const s = t / 1000, m = this.mouse, y = scrollY;
+      [[this.orbA, 1, 0], [this.orbB, 2.2, 1.5], [this.orbC, 3, 3]].forEach(([ref, d, p]) => {
+        if (ref.current) ref.current.style.transform = `translate3d(${m.x * 14 * d}px, ${Math.sin(s * 0.8 + p) * 14 + m.y * 10 * d - y * 0.12 * d}px, 0)`;
+      });
+      this.rootRef.current && this.rootRef.current.querySelectorAll('[data-parallax]').forEach(img => { const b = img.parentElement.getBoundingClientRect(); img.style.transform = `translateY(${(b.top + b.height / 2 - innerHeight / 2) * -0.06}px)`; });
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() {
+    removeEventListener('resize', this.onRz); cancelAnimationFrame(this.raf); this.io && this.io.disconnect(); }
+  baseVals() {
+    return {
+      rootRef: this.rootRef, orbA: this.orbA, orbB: this.orbB, orbC: this.orbC,
+      onMove: e => { this.mouse.x = e.clientX / innerWidth * 2 - 1; this.mouse.y = e.clientY / innerHeight * 2 - 1; },
+      magnet: e => { const el = e.currentTarget, b = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * 0.25}px,${(e.clientY - b.top - b.height / 2) * 0.35}px)`; },
+      unmagnet: e => { e.currentTarget.style.transform = ''; },
+      tilt: e => { const el = e.currentTarget, b = el.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`; },
+      untilt: e => { e.currentTarget.style.transform = ''; },
+      approach: [
+        { n: '01', title: 'Thoughtful brand\nalignment', body: 'We execute thoughtful brand alignment' },
+        { n: '02', title: 'Long-term relationship\nbuilding', body: 'We ensure Long-term relationship building' },
+        { n: '03', title: 'Strategic negotiations &\nProfessional communication', body: 'Strategic negotiations and Professional communication is our forte.' },
+        { n: '04', title: 'Clear expectations\nand deliverables', body: 'We offer clear expectations and deliverables.' }
+      ],
+      forCreators: ['Brand partnerships', 'Negotiations and contracts', 'Campaign management', 'Brand communication', 'Usage rights and deliverables'],
+      standard: ['Intentional partnerships.', 'Professional execution.', 'Long-term thinking.'],
+      forBrands: ['Creator sourcing and matchmaking', 'Influencer campaign coordination', 'Talent communication and management', 'Campaign execution oversight']
+    };
+  }
+}
+</script>
+</body>
+</html>

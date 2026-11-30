@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANI Talent | Creator Management & Brand Partnerships</title>
+<meta name="description" content="ANI Talent connects creators with like-minded brands through strategic partnerships, management, and campaign execution.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#fbf8f4;color:#1d1712;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
+::selection{background:oklch(0.80 0.14 62);color:#1d1712}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" onMouseMove="{{ onMove }}" style="position:relative;min-height:100vh;overflow:hidden;background:#fbf8f4">
+
+  <div ref="{{ glowRef }}" style="position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle, oklch(0.80 0.14 62 / 0.10), transparent 60%);pointer-events:none;z-index:1;transition:opacity .4s"></div>
+
+  <header style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px, calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(255,255,255,0.65);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(29,23,18,0.08)">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-0.02em;font-size:18px;flex-shrink:0;white-space:nowrap">
+      <img src="brand/logo.png" alt="ANI Talent" style="height:40px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+    <nav style="display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;color:#6e635a;white-space:nowrap;overflow:hidden;min-width:0">
+      <a href="#talent" style="color:#6e635a">Creators</a>
+      <a href="#brands" style="color:#6e635a">Brands</a>
+      <a href="About Us.dc.html" style="color:#6e635a">About Us</a>
+      <a href="Contact.dc.html" style="color:#6e635a">Contact Us</a>
+    </nav>
+    </sc-if>
+    <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
+    <a href="Contact.dc.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-size:14px;font-weight:500;white-space:nowrap;flex-shrink:0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Partner With Us <span style="font-family:'Geist Mono'">→</span></a>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);background:#ffffff;color:#1d1712;font:inherit;font-size:14px;font-weight:500;cursor:pointer;flex-shrink:0">{{ menuLabel }}</button>
+    </sc-if>
+    </div>
+  </header>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:45;background:rgba(251,248,244,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;padding:120px 24px 32px">
+      <nav style="display:grid;gap:4px">
+        <a href="index.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">Home</a>
+        <a href="index.html#brands" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">Brands</a>
+        <a href="About Us.dc.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">About Us</a>
+        <a href="Contact.dc.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1);font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">Contact Us</a>
+      </nav>
+      <div style="display:grid;gap:6px;font-size:15px;color:#6e635a"><span style="font-family:'Geist Mono';font-size:12px;letter-spacing:0.06em;color:#8a7e73">GENERAL QUESTIONS</span><a href="mailto:hello@anitalent.com" style="font-size:20px;font-weight:500">hello@anitalent.com</a><span>Florida, USA</span></div>
+    </div>
+  </sc-if>
+
+  <section id="top" style="position:relative;height:100svh;min-height:640px;display:grid;place-items:center;overflow:hidden">
+    <div ref="{{ canvasHost }}" style="position:absolute;inset:0;z-index:0"></div>
+    <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center, transparent 35%, #fbf8f4 85%)"></div>
+    <div style="position:relative;z-index:2;text-align:center;padding:0 24px;max-width:1200px;pointer-events:none">
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid rgba(29,23,18,0.12);background:rgba(29,23,18,0.04);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:12px;color:#4a4038;letter-spacing:0.02em;margin-bottom:32px;white-space:nowrap">
+        <span style="width:8px;height:8px;margin-left:4px;border-radius:50%;background:oklch(0.80 0.14 62);box-shadow:0 0 10px oklch(0.80 0.14 62)"></span>
+        Connecting the Socially Influential to Like-minded Brands
+      </div>
+      <h1 style="margin:0;font-weight:500;font-size:clamp(42px, 11vw, 168px);line-height:0.88;letter-spacing:-0.055em;text-wrap:balance">
+        Where <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-0.03em;color:oklch(0.62 0.17 48)">Influence</span><br>Meets Strategy.
+      </h1>
+      <p style="margin:32px auto 0;max-width:620px;font-size:18px;line-height:1.5;color:#6e635a;text-wrap:pretty"><span style="color:#1d1712">You built the audience. We’ll build the business around it.</span> ANI Talent is a full-service talent management agency representing creators and executing brand partnerships  with the structure, strategy, and professionalism your influence deserves.</p>
+      <div style="margin-top:36px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;pointer-events:auto">
+        <a href="Contact.dc.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:999px;background:oklch(0.80 0.14 62);color:#1d1712;font-weight:500;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 40px oklch(0.80 0.14 62 / .25)">Partner With Us <span style="font-family:'Geist Mono'">↗</span></a>
+        <a href="Contact.dc.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:999px;border:1px solid rgba(29,23,18,0.18);background:rgba(29,23,18,0.03);backdrop-filter:blur(10px);font-weight:500;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Join as a creator</a>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:28px;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:0 20px;font-family:'Geist Mono';font-size:11px;color:#8a7e73;letter-spacing:0.08em;text-transform:uppercase">
+      <span>Drag to rotate</span><span>Scroll ↓</span>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;border-top:1px solid rgba(29,23,18,0.08);border-bottom:1px solid rgba(29,23,18,0.08);padding:28px 0;overflow:hidden">
+    <div ref="{{ marqueeRef }}" style="display:flex;gap:56px;width:max-content;font-size:clamp(32px,4vw,56px);font-weight:500;letter-spacing:-0.04em;white-space:nowrap;will-change:transform">
+      <sc-for list="{{ marquee }}" as="m" hint-placeholder-count="12">
+        <span style="display:flex;align-items:center;gap:56px">{{ m }}<span style="width:14px;height:14px;transform:rotate(45deg);background:oklch(0.80 0.14 62)"></span></span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="brands" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(80px,12vw,140px) 20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:56px;align-items:center">
+    <div data-reveal="1">
+      <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:20px">TRUSTED BY</div>
+      <h2 style="margin:0;font-size:clamp(40px,5.5vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:0.95">Brands we've <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">partnered</span> with</h2>
+      <p style="margin:24px 0 0;font-size:18px;color:#6e635a">Intentional. Selective. Built for results.</p>
+    </div>
+    <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <sc-for list="{{ brands }}" as="b" hint-placeholder-count="0">
+        <div onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="aspect-ratio:3/2;border-radius:20px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);display:grid;place-items:center;padding:22px;transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+          <img src="{{ b.src }}" alt="{{ b.name }}" style="max-width:100%;max-height:56px;object-fit:contain">
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="how" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(88px,14vw,160px) 20px clamp(64px,10vw,120px)">
+    <div data-reveal="1" style="display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:56px">
+      <h2 style="margin:0;font-size:clamp(40px,5.5vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:0.95;max-width:760px">Full-service, <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400">creator-first</span></h2>
+      <p style="margin:0;max-width:340px;color:#6e635a;line-height:1.55">Management, partnerships and growth under one roof, so creators can focus on creating.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));grid-auto-rows:minmax(260px, auto);gap:14px">
+      <div data-reveal="1" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="grid-column:{{ bentoSpan }};position:relative;overflow:hidden;border-radius:28px;padding:36px;background:linear-gradient(160deg,#ffffff,#fbf3ea);border:1px solid rgba(29,23,18,0.08);display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+        <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em">01 — BRAND PARTNERSHIPS</div>
+        <div>
+          <div style="font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-0.035em;line-height:1.05;max-width:520px">Connecting creators to like-minded brands</div>
+          <p style="margin:14px 0 0;color:#6e635a;max-width:440px;line-height:1.55">We source, negotiate and execute partnerships that fit your audience and your values.</p>
+        </div>
+        <div style="position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 30% 30%, oklch(0.80 0.14 62 / .5), transparent 65%);filter:blur(20px)"></div>
+      </div>
+      <div data-reveal="1" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="position:relative;overflow:hidden;border-radius:28px;padding:36px;background:oklch(0.80 0.14 62);color:#1d1712;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+        <div style="font-family:'Geist Mono';font-size:12px;letter-spacing:0.08em">02 — STRATEGY</div>
+        <div>
+          <div style="font-size:clamp(72px,8vw,120px);font-weight:500;letter-spacing:-0.06em;line-height:0.85">360°</div>
+          <p style="margin:10px 0 0;font-weight:500">Management across every platform.</p>
+        </div>
+      </div>
+      <div data-reveal="1" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="position:relative;overflow:hidden;border-radius:28px;padding:36px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+        <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em">03 — PLATFORMS</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">Instagram</span>
+          <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">TikTok</span>
+          <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">YouTube</span>
+          <span style="padding:8px 14px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-size:14px">Podcasts</span>
+        </div>
+        <div style="font-size:24px;font-weight:500;letter-spacing:-0.03em;line-height:1.15">Wherever your audience lives</div>
+      </div>
+      <div data-reveal="1" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="grid-column:{{ bentoSpan }};position:relative;overflow:hidden;border-radius:28px;padding:36px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;align-items:end;transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+        <div>
+          <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:20px">04 — GLOBAL INFLUENCER NETWORK</div>
+          <div style="font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-0.035em;line-height:1.05">Structure and professionalism, worldwide</div>
+        </div>
+        <div style="height:180px;border-radius:18px;background:repeating-linear-gradient(135deg, rgba(29,23,18,0.04) 0 2px, transparent 2px 12px);border:1px dashed rgba(29,23,18,0.14);display:grid;place-items:center;font-family:'Geist Mono';font-size:11px;color:#8a7e73">world map / creator collage</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talent" style="position:relative;z-index:2;padding:80px 0 140px">
+    <div data-reveal="1" style="max-width:1240px;margin:0 auto 48px;padding:0 24px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:clamp(40px,5.5vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:0.95">Our <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">creators</span></h2>
+      <div style="display:flex;gap:8px">
+        <button onClick="{{ scrollLeft }}" style="width:52px;height:52px;border-radius:50%;border:1px solid rgba(29,23,18,0.16);background:transparent;color:#1d1712;font-size:18px;cursor:pointer">←</button>
+        <button onClick="{{ scrollRight }}" style="width:52px;height:52px;border-radius:50%;border:none;background:#1d1712;color:#fbf8f4;font-size:18px;cursor:pointer">→</button>
+      </div>
+    </div>
+    <div ref="{{ railRef }}" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px, calc((100vw - 1192px) / 2));scrollbar-width:none;scroll-behavior:smooth">
+      <sc-for list="{{ talent }}" as="t" hint-placeholder-count="6">
+        <article onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="flex:0 0 clamp(260px, 26vw, 340px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .4s cubic-bezier(.2,.8,.2,1)">
+          <div style="aspect-ratio:4/5;position:relative;background:repeating-linear-gradient(135deg, rgba(29,23,18,0.035) 0 2px, transparent 2px 14px), linear-gradient(180deg,#f6eee5,#efe4d8);display:grid;place-items:center;font-family:'Geist Mono';font-size:11px;color:#8a7e73">
+            creator photo
+            <span style="position:absolute;top:14px;left:14px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);font-size:11px;color:oklch(0.62 0.17 48);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>{{ t.status }}</span>
+          </div>
+          <div style="padding:20px 22px 22px;display:flex;justify-content:space-between;align-items:end;gap:12px">
+            <div>
+              <div style="font-size:20px;font-weight:500;letter-spacing:-0.025em">{{ t.name }}</div>
+              <div style="color:#6e635a;font-size:14px;margin-top:4px">{{ t.role }}</div>
+            </div>
+            <div style="font-family:'Geist Mono';font-size:11px;color:#8a7e73;text-align:right">{{ t.city }}</div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="creators-expertise" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,60px) 20px clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
+    <div data-reveal="1" style="position:sticky;top:110px;order:0;border-radius:32px;overflow:hidden;aspect-ratio:1116/950;background:#efe4d8">
+      <img src="photos/expertise.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+      <span style="position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>CREATORS</span>
+    </div>
+    <div style="display:grid;gap:28px">
+      <div data-reveal="1">
+        <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:18px">OUR EXPERTISE</div>
+        <h2 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:500;letter-spacing:-0.05em;line-height:0.92">For <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">Creators</span></h2>
+      </div>
+      <p data-reveal="1" style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-0.03em;line-height:1.15">Finally, someone in your corner.</p>
+      <p data-reveal="1" style="margin:0;font-size:17px;line-height:1.65;color:#4a4038;text-wrap:pretty">When you sign with ANI Talent, you get a team that treats your platform like the business it is. Here’s what that looks like in practice:</p>
+      <div style="display:grid">
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">01</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We manage your inbox</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">02</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We vet every brand.</span><span style="color:#6e635a;line-height:1.55">Not every brand deserves access to your audience. We evaluate every potential partner for alignment, budget seriousness, and long-term fit before anything reaches you.</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">03</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We negotiate on your behalf.</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">04</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We manage the deal start to finish.</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">05</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We think long-term</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,60px) 20px clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
+    <div data-reveal="1" style="position:sticky;top:110px;order:{{ revOrder }};border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#efe4d8">
+      <img src="photos/brands.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+      <span style="position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>BRANDS</span>
+    </div>
+    <div style="display:grid;gap:28px">
+      <div data-reveal="1">
+        <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:18px">OUR EXPERTISE</div>
+        <h2 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:500;letter-spacing:-0.05em;line-height:0.92">For <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">Brands</span></h2>
+      </div>
+      <p data-reveal="1" style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-0.03em;line-height:1.15">Partner with creators who convert.</p>
+      <p data-reveal="1" style="margin:0;font-size:17px;line-height:1.65;color:#4a4038;text-wrap:pretty">We represent a curated roster of creators across niches and platforms. When you come to us, you’re not scrolling through a database hoping something sticks. You’re working with a team that already knows their talent inside and out and will tell you honestly who’s the right fit for your campaign.</p>
+      <div style="display:grid">
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">01</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We match you with the right creator</span><span style="color:#6e635a;line-height:1.55">Based on your goals, your audience, and your budget  not just follower count.</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">02</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We handle all talent communication.</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">03</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We manage campaign execution.</span></div>
+        </div>
+        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
+          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">04</span>
+          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We protect both sides.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" style="position:relative;z-index:2;padding:0 16px 16px">
+    <div data-reveal="1" style="position:relative;overflow:hidden;border-radius:36px;background:oklch(0.80 0.14 62);color:#1d1712;padding:clamp(48px,8vw,120px) clamp(24px,6vw,96px);display:grid;gap:40px">
+      <div style="position:absolute;right:-10%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.55), transparent 60%);filter:blur(30px)"></div>
+      <h2 style="position:relative;margin:0;font-size:clamp(46px,9vw,150px);font-weight:500;letter-spacing:-0.06em;line-height:0.86">Partner<br>with <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400">us.</span></h2>
+      <div style="position:relative;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <form onSubmit="{{ submit }}" style="display:flex;gap:8px;padding:6px;border-radius:999px;background:#fbf8f4;width:min(100%, 520px)">
+          <input placeholder="you@brand.com" type="email" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#1d1712;font:inherit;font-size:16px;padding:0 18px">
+          <button type="submit" style="border:none;border-radius:999px;background:#1d1712;color:#fbf8f4;padding:16px 24px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap">{{ submitLabel }}</button>
+        </form>
+        <span style="font-family:'Geist Mono';font-size:12px;letter-spacing:0.06em;white-space:nowrap">BRANDS &amp; CREATORS WELCOME</span>
+      </div>
+    </div>
+    <footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 16px 24px;font-size:13px;color:#8a7e73;font-family:'Geist Mono'">
+      <span>© 2026 ANI Talent</span>
+      <div style="display:flex;gap:24px"><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" style="color:#8a7e73">LinkedIn</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" style="color:#8a7e73">Instagram</a><a href="mailto:privacy@anitalent.com" style="color:#8a7e73">Privacy</a></div>
+    </footer>
+  </section>
+
+  <div style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0.05;mix-blend-mode:multiply;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;blob&quot;,&quot;torus&quot;,&quot;particles&quot;],&quot;default&quot;:&quot;blob&quot;,&quot;tsType&quot;:&quot;'blob'|'torus'|'particles'&quot;,&quot;section&quot;:&quot;3D hero&quot;},&quot;intensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:2.5,&quot;step&quot;:0.1,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D hero&quot;},&quot;cursorGlow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Effects&quot;}}">
+class Component extends DCLogic {
+  uiState = { mobile: typeof innerWidth !== 'undefined' && innerWidth < 760, menu: false };
+  uiMount() { this.onRz = () => { const m = innerWidth < 760; if (m !== this.uiState.mobile) { this.uiState.mobile = m; if (!m) this.uiState.menu = false; this.forceUpdate(); } }; addEventListener('resize', this.onRz); }
+  uiVals() { const u = this.uiState; return {
+    mobile: u.mobile, desktop: !u.mobile, menuOpen: u.menu, menuLabel: u.menu ? 'Close' : 'Menu',
+    toggleMenu: () => { u.menu = !u.menu; this.forceUpdate(); }, closeMenu: () => { u.menu = false; this.forceUpdate(); },
+    revOrder: u.mobile ? 0 : 1, bentoSpan: u.mobile ? 'auto' : 'span 2' }; }
+  renderVals() { return { ...this.baseVals(), ...this.uiVals() }; }
+  state = { sent: false };
+  rootRef = React.createRef(); glowRef = React.createRef(); canvasHost = React.createRef();
+  marqueeRef = React.createRef(); railRef = React.createRef();
+  mouse = { x: 0, y: 0 };
+
+  componentDidMount() {
+    this.uiMount();
+    this.initReveal();
+    this.initMarquee();
+    this.initThree();
+  }
+  componentWillUnmount() {
+    removeEventListener('resize', this.onRz);
+    cancelAnimationFrame(this.mq); cancelAnimationFrame(this.raf);
+    this.io && this.io.disconnect();
+    window.removeEventListener('resize', this.onResize);
+    this.renderer && this.renderer.dispose();
+  }
+  componentDidUpdate(prev) {
+    if (prev.shape !== this.props.shape && this.THREE) this.buildScene();
+  }
+
+  initReveal() {
+    const els = this.rootRef.current.querySelectorAll('[data-reveal]');
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.translate = '0 0'; this.io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    els.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.style.opacity = 0; el.style.translate = '0 40px';
+      el.style.transition = (el.style.transition ? el.style.transition + ',' : '') + 'opacity .9s cubic-bezier(.2,.8,.2,1), translate .9s cubic-bezier(.2,.8,.2,1)';
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      this.io.observe(el);
+    });
+  }
+
+  initMarquee() {
+    let x = 0, last = performance.now(), boost = 0, lastY = scrollY;
+    const step = t => {
+      const el = this.marqueeRef.current; if (!el) return;
+      const dt = Math.min(50, t - last); last = t;
+      const dy = Math.abs(scrollY - lastY); lastY = scrollY;
+      boost = boost * 0.92 + dy * 0.08;
+      x -= dt * (0.06 + boost * 0.02);
+      const half = el.scrollWidth / 2;
+      if (-x > half) x += half;
+      el.style.transform = `translate3d(${x}px,0,0)`;
+      this.mq = requestAnimationFrame(step);
+    };
+    this.mq = requestAnimationFrame(step);
+  }
+
+  async initThree() {
+    const THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+    this.THREE = THREE;
+    const host = this.canvasHost.current; if (!host) return;
+    const r = this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(2, devicePixelRatio));
+    r.setSize(host.clientWidth, host.clientHeight);
+    host.appendChild(r.domElement);
+    r.domElement.style.cssText = 'width:100%;height:100%;display:block;cursor:grab';
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(40, host.clientWidth / host.clientHeight, 0.1, 100);
+    this.fit = () => { const a = host.clientWidth / host.clientHeight; this.camera.position.z = a < 1 ? Math.min(13, 7 / Math.max(a, 0.45) * 0.62) : 7; };
+    this.fit();
+    this.onResize = () => {
+      r.setSize(host.clientWidth, host.clientHeight);
+      this.camera.aspect = host.clientWidth / host.clientHeight; this.fit(); this.camera.updateProjectionMatrix();
+    };
+    window.addEventListener('resize', this.onResize);
+    let drag = null; this.rot = { x: 0, y: 0, vx: 0, vy: 0 };
+    r.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; r.domElement.style.cursor = 'grabbing'; });
+    addEventListener('pointerup', () => { drag = null; r.domElement.style.cursor = 'grab'; });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      this.rot.vy += (e.clientX - drag.x) * 0.0006; this.rot.vx += (e.clientY - drag.y) * 0.0006;
+      drag = { x: e.clientX, y: e.clientY };
+    });
+    this.buildScene();
+    const clock = new THREE.Clock();
+    const loop = () => {
+      const t = clock.getElapsedTime();
+      const k = (this.props.intensity ?? 1);
+      const ro = this.rot; ro.y += ro.vy + 0.002; ro.x += ro.vx; ro.vx *= 0.94; ro.vy *= 0.94;
+      if (this.group) {
+        this.group.rotation.y = ro.y + this.mouse.x * 0.25;
+        this.group.rotation.x = ro.x + this.mouse.y * 0.2;
+        this.group.position.y = -scrollY * 0.0025;
+      }
+      if (this.mat) { this.mat.uniforms.uTime.value = t; this.mat.uniforms.uAmp.value = 0.32 * k; this.mat.uniforms.uMouse.value.set(this.mouse.x, this.mouse.y); }
+      if (this.sats) this.sats.forEach(m => { const d = m.userData; m.position.y = d.y + Math.sin(t * 0.6 + d.p) * 0.25; m.position.x = d.x + Math.cos(t * 0.4 + d.p) * 0.15; d.mat.uniforms.uTime.value = t + d.p; d.mat.uniforms.uAmp.value = 0.05 * d.s * k; });
+      if (this.points) { this.points.rotation.y = -t * 0.03; this.points.material.uniforms.uTime.value = t; }
+      r.render(this.scene, this.camera);
+      this.raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  buildScene() {
+    const THREE = this.THREE;
+    if (this.group) this.scene.remove(this.group);
+    const g = this.group = new THREE.Group(); this.mat = null; this.sats = null;
+    const shape = this.props.shape ?? 'blob';
+    const noise = `
+      vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+      vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+      float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+      vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+      i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+      float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+      vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+      return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+    if (shape !== 'particles') {
+      const geo = shape === 'torus' ? new THREE.TorusKnotGeometry(1.05, 0.38, 400, 64) : new THREE.IcosahedronGeometry(1.6, 128);
+      this.mat = new THREE.ShaderMaterial({
+        uniforms: { uTime: { value: 0 }, uAmp: { value: 0.32 }, uMouse: { value: new THREE.Vector2() } },
+        vertexShader: noise + `
+          uniform float uTime,uAmp;uniform vec2 uMouse;varying vec3 vN;varying vec3 vV;varying float vD;
+          void main(){float d=snoise(normal*1.4+vec3(uTime*.25,uMouse*.6));vD=d;
+            vec3 p=position+normal*d*uAmp;vec4 mv=modelViewMatrix*vec4(p,1.);
+            vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+        fragmentShader: `
+          varying vec3 vN;varying vec3 vV;varying float vD;uniform float uTime;
+          void main(){float f=pow(1.-max(dot(vN,vV),0.),2.2);
+            vec3 org=vec3(1.,.62,.32);vec3 peach=vec3(1.,.82,.66);vec3 wht=vec3(1.,.985,.97);
+            vec3 c=mix(wht,peach,smoothstep(-.5,.9,vD));c=mix(c,org,f*.9);
+            c+=.06*sin(vec3(0.,2.,4.)+vD*6.+uTime)*f;gl_FragColor=vec4(c,1.);}`
+      });
+      g.add(new THREE.Mesh(geo, this.mat));
+      this.sats = [];
+      [[2.6,1.1,-0.5,0.38],[-2.7,-0.9,0.3,0.5],[1.9,-1.6,1.2,0.24],[-1.8,1.7,-1,0.3]].forEach(([x,y,z,s],i) => {
+        const sm = this.mat.clone(); sm.uniforms = THREE.UniformsUtils.clone(this.mat.uniforms); this.satMats = (this.satMats || []).concat(sm);
+        const m = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 48), sm); m.userData.mat = sm;
+        m.position.set(x,y,z); m.userData = { x, y, z, p: i * 1.7, mat: sm, s }; this.sats.push(m); g.add(m);
+      });
+    }
+    if (this.points) this.scene.remove(this.points);
+    const N = shape === 'particles' ? 9000 : 2600, pos = new Float32Array(N * 3), sz = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const rr = shape === 'particles' ? 1.6 + Math.random() * 0.5 : 2.4 + Math.random() * 2.4;
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+      pos.set([rr * s * Math.cos(th), rr * u, rr * s * Math.sin(th)], i * 3); sz[i] = Math.random();
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('aS', new THREE.BufferAttribute(sz, 1));
+    this.points = new THREE.Points(pg, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.NormalBlending,
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: `attribute float aS;uniform float uTime;varying float vA;
+        void main(){vec3 p=position*(1.+.04*sin(uTime+aS*20.));vec4 mv=modelViewMatrix*vec4(p,1.);
+        vA=.35+.65*aS;gl_PointSize=(1.5+aS*2.5)*(6./-mv.z);gl_Position=projectionMatrix*mv;}`,
+      fragmentShader: `varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
+        gl_FragColor=vec4(mix(vec3(.96,.55,.25),vec3(1.,.75,.5),vA),(1.-d*2.)*vA*.7);}`
+    }));
+    (shape === 'particles' ? g : this.scene).add(this.points);
+    this.scene.add(g);
+  }
+
+  baseVals() {
+    return {
+      rootRef: this.rootRef, glowRef: this.glowRef, canvasHost: this.canvasHost,
+      marqueeRef: this.marqueeRef, railRef: this.railRef,
+      onMove: e => {
+        this.mouse.x = e.clientX / innerWidth * 2 - 1; this.mouse.y = e.clientY / innerHeight * 2 - 1;
+        const g = this.glowRef.current;
+        if (g) { g.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; g.style.opacity = (this.props.cursorGlow ?? true) ? 1 : 0; }
+      },
+      magnet: e => { const el = e.currentTarget, b = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * 0.25}px,${(e.clientY - b.top - b.height / 2) * 0.35}px)`; },
+      unmagnet: e => { e.currentTarget.style.transform = ''; },
+      tilt: e => { const el = e.currentTarget, b = el.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`; },
+      untilt: e => { e.currentTarget.style.transform = ''; },
+      scrollLeft: () => this.railRef.current.scrollBy({ left: -360 }),
+      scrollRight: () => this.railRef.current.scrollBy({ left: 360 }),
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); },
+      submitLabel: this.state.sent ? 'We’ll be in touch ✓' : 'Partner With Us',
+      marquee: [...Array(2)].flatMap(() => ['Lifestyle', 'Beauty', 'Fashion', 'Fitness', 'Travel', 'Gaming', 'Food']),
+      brands: ['amazon','cartoon','swiffer','mastercard','ford','disney','microsoft','p'].map(n => ({ name: n, src: 'brands/' + n + '.png' })),
+      talent: [
+        { name: 'Creator Name', role: 'Lifestyle', city: 'INSTAGRAM', status: 'Represented' },
+        { name: 'Creator Name', role: 'Beauty', city: 'TIKTOK', status: 'Represented' },
+        { name: 'Creator Name', role: 'Fitness', city: 'YOUTUBE', status: 'Represented' },
+        { name: 'Creator Name', role: 'Fashion', city: 'INSTAGRAM', status: 'Represented' },
+        { name: 'Creator Name', role: 'Travel', city: 'TIKTOK', status: 'Represented' },
+        { name: 'Creator Name', role: 'Gaming', city: 'TWITCH', status: 'Represented' }
+      ],
+      steps: [
+        { n: '01', title: 'Share your goals', body: 'Tell us about your brand, audience and campaign objectives.' },
+        { n: '02', title: 'Meet your creators', body: 'We match you with like-minded creators from our network.' },
+        { n: '03', title: 'Strategy & contracts', body: 'Briefs, deliverables and terms handled with structure.' },
+        { n: '04', title: 'Launch & report', body: 'We execute the partnership and report on results.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
