@@ -17,6 +17,14 @@ html,body{margin:0;background:#fbf8f4;color:#1d1712;font-family:Geist,system-ui,
 *{box-sizing:border-box}
 a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
 input::placeholder,textarea::placeholder{color:#a39789}
+.menu-toggle{width:44px;height:44px;min-width:44px;padding:0;border:1px solid rgba(29,23,18,0.14);border-radius:50%;background:#ffffff;color:#1d1712;display:grid;place-content:center;gap:5px;cursor:pointer;flex-shrink:0}
+.menu-toggle-line{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.menu-toggle.is-open .menu-toggle-line:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle.is-open .menu-toggle-line:nth-child(2){opacity:0}
+.menu-toggle.is-open .menu-toggle-line:last-child{transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{animation:menu-slide-down .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes menu-slide-down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.menu-toggle-line,.mobile-menu{animation:none!important;transition:none!important}}
 </style>
 </helmet>
 <div onMouseMove="{{ onMove }}" style="position:relative;min-height:100vh;overflow:hidden;background:#fbf8f4">
@@ -28,24 +36,24 @@ input::placeholder,textarea::placeholder{color:#a39789}
     <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
     <nav style="display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;color:#6e635a;white-space:nowrap;overflow:hidden;min-width:0">
       <a href="index.html" style="color:#6e635a">Home</a>
-      <a href="About Us.dc.html" style="color:#6e635a">About Us</a>
-      <a href="Contact.dc.html" style="color:#1d1712;font-weight:500">Contact Us</a>
+      <a href="about.html" style="color:#6e635a">About Us</a>
+      <a href="contact.html" style="color:#1d1712;font-weight:500">Contact Us</a>
     </nav>
     </sc-if>
     <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
     <a href="mailto:hello@anitalent.com" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-size:14px;font-weight:500;white-space:nowrap;flex-shrink:0">Email us <span style="font-family:'Geist Mono'">→</span></a>
       <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);background:#ffffff;color:#1d1712;font:inherit;font-size:14px;font-weight:500;cursor:pointer;flex-shrink:0">{{ menuLabel }}</button>
+      <button class="menu-toggle {{ menuIconClass }}" onClick="{{ toggleMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuOpen }}"><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span></button>
     </sc-if>
     </div>
   </header>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:45;background:rgba(251,248,244,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;padding:120px 24px 32px">
+    <div class="mobile-menu" style="position:fixed;inset:0;z-index:45;background:rgba(251,248,244,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;padding:120px 24px 32px">
       <nav style="display:grid;gap:4px">
         <a href="index.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">Home</a>
         <a href="index.html#brands" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">Brands</a>
-        <a href="About Us.dc.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">About Us</a>
-        <a href="Contact.dc.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1);font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">Contact Us</a>
+        <a href="about.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1)">About Us</a>
+        <a href="contact.html" onClick="{{ closeMenu }}" style="font-size:44px;font-weight:500;letter-spacing:-0.045em;padding:10px 0;border-bottom:1px solid rgba(29,23,18,0.1);font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">Contact Us</a>
       </nav>
       <div style="display:grid;gap:6px;font-size:15px;color:#6e635a"><span style="font-family:'Geist Mono';font-size:12px;letter-spacing:0.06em;color:#8a7e73">GENERAL QUESTIONS</span><a href="mailto:hello@anitalent.com" style="font-size:20px;font-weight:500">hello@anitalent.com</a><span>Florida, USA</span></div>
     </div>
@@ -104,7 +112,7 @@ class Component extends DCLogic {
   uiState = { mobile: typeof innerWidth !== 'undefined' && innerWidth < 760, menu: false };
   uiMount() { this.onRz = () => { const m = innerWidth < 760; if (m !== this.uiState.mobile) { this.uiState.mobile = m; if (!m) this.uiState.menu = false; this.forceUpdate(); } }; addEventListener('resize', this.onRz); }
   uiVals() { const u = this.uiState; return {
-    mobile: u.mobile, desktop: !u.mobile, menuOpen: u.menu, menuLabel: u.menu ? 'Close' : 'Menu',
+    mobile: u.mobile, desktop: !u.mobile, menuOpen: u.menu, menuLabel: u.menu ? 'Close menu' : 'Open menu', menuIconClass: u.menu ? 'is-open' : '',
     toggleMenu: () => { u.menu = !u.menu; this.forceUpdate(); }, closeMenu: () => { u.menu = false; this.forceUpdate(); },
     revOrder: u.mobile ? 0 : 1, bentoSpan: u.mobile ? 'auto' : 'span 2' }; }
   renderVals() { return { ...this.baseVals(), ...this.uiVals() }; }
