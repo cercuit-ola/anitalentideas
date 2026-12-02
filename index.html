@@ -17,7 +17,19 @@ html,body{margin:0;background:#fbf8f4;color:#1d1712;font-family:Geist,system-ui,
 *{box-sizing:border-box}
 a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
 ::selection{background:oklch(0.80 0.14 62);color:#1d1712}
-.hero{height:100svh;min-height:640px}
+.hero{min-height:720px}
+.hero-layout{width:min(1240px,100%);margin:0 auto;padding:120px 24px 80px;display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.08fr);gap:clamp(36px,6vw,88px);align-items:center}
+.hero-content{min-width:0;text-align:left!important;padding:0!important;max-width:none!important}
+.hero-media{position:relative;min-width:0;aspect-ratio:600/426;max-height:640px;border-radius:32px;overflow:hidden;background:#efe4d8;box-shadow:0 28px 80px rgba(80,48,20,.14)}
+.hero-media img{width:100%;height:100%;object-fit:contain;display:block}
+.hero-media-label{position:absolute;left:18px;bottom:18px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);font-family:'Geist Mono';font-size:11px;letter-spacing:.06em}
+.expertise-item{border-top:1px solid rgba(29,23,18,.12);border-radius:4px;transition:background .3s}
+.expertise-item:hover,.expertise-item[open]{background:#fff}
+.expertise-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 14px;font-size:20px;font-weight:500;letter-spacing:-.025em}
+.expertise-item summary::-webkit-details-marker{display:none}
+.expertise-item summary:after{content:'+';flex-shrink:0;width:30px;height:30px;border:1px solid rgba(29,23,18,.14);border-radius:50%;display:grid;place-items:center;font-family:'Geist Mono';font-size:16px;font-weight:400;transition:transform .2s,background .2s}
+.expertise-item[open] summary:after{content:'−';background:oklch(0.80 0.14 62)}
+.expertise-item p{margin:0;padding:0 58px 22px 14px;color:#6e635a;line-height:1.6}
 .menu-toggle{width:44px;height:44px;min-width:44px;padding:0;border:1px solid rgba(29,23,18,0.14);border-radius:50%;background:#ffffff;color:#1d1712;display:grid;place-content:center;gap:5px;cursor:pointer;flex-shrink:0}
 .menu-toggle-line{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
 .menu-toggle.is-open .menu-toggle-line:first-child{transform:translateY(7px) rotate(45deg)}
@@ -26,15 +38,20 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
 .mobile-menu{animation:menu-slide-down .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes menu-slide-down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){
-  .hero{height:auto;min-height:100svh;min-height:100dvh;padding:96px 0 72px}
-  .hero-content{width:100%;min-width:0;padding:0 20px!important}
+  .hero{min-height:100svh;min-height:100dvh}
+  .hero-layout{grid-template-columns:1fr;padding:112px 20px 80px;gap:32px}
+  .hero-content{width:100%;min-width:0;text-align:center!important}
+  .hero-media{width:min(100%,520px);justify-self:center;aspect-ratio:600/426;max-height:440px}
   .hero-kicker{white-space:normal!important;max-width:100%;justify-content:center;line-height:1.45;text-align:center}
-  .hero-title{font-size:clamp(38px,11vw,72px)!important;line-height:.94!important;letter-spacing:-.06em!important}
-  .hero-copy{font-size:clamp(15px,4.2vw,17px)!important;line-height:1.5!important;margin-top:24px!important}
+  .hero-title{font-size:clamp(42px,11vw,84px)!important;line-height:.94!important;letter-spacing:-.06em!important}
+  .hero-copy{font-size:clamp(15px,4.2vw,17px)!important;line-height:1.5!important;margin:24px auto 0!important}
   .hero-actions{margin-top:26px!important;flex-direction:column;align-items:stretch}
   .hero-actions a{justify-content:center}
   .hero-hint-drag{display:none}
   .hero-hints{bottom:18px!important;justify-content:center!important}
+}
+@media(min-width:761px) and (max-width:1000px){
+  .hero-layout{grid-template-columns:minmax(280px,.8fr) minmax(0,1fr);gap:32px;padding-left:28px;padding-right:28px}
 }
 @media(max-width:600px){
   .hero-header-cta{display:none!important}
@@ -55,7 +72,7 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
     </a>
     <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
     <nav style="display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;color:#6e635a;white-space:nowrap;overflow:hidden;min-width:0">
-      <a href="#talent" style="color:#6e635a">Creators</a>
+      <a href="#creators-expertise" style="color:#6e635a">Creators</a>
       <a href="#brands" style="color:#6e635a">Brands</a>
       <a href="about.html" style="color:#6e635a">About Us</a>
       <a href="contact.html" style="color:#6e635a">Contact Us</a>
@@ -80,22 +97,27 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
     </div>
   </sc-if>
 
-  <section id="top" class="hero" style="position:relative;display:grid;place-items:center;overflow:hidden">
-    <div ref="{{ canvasHost }}" style="position:absolute;inset:0;z-index:0"></div>
+  <section id="top" class="hero" style="position:relative;display:grid;align-items:center;overflow:hidden">
+    <div ref="{{ canvasHost }}" style="position:absolute;inset:0;z-index:0;opacity:.22"></div>
     <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center, transparent 35%, #fbf8f4 85%)"></div>
-    <div class="hero-content" style="position:relative;z-index:2;text-align:center;padding:0 24px;max-width:1200px;pointer-events:none">
+    <div class="hero-layout" style="position:relative;z-index:2;pointer-events:none">
+    <div class="hero-media" style="pointer-events:auto">
+      <img src="photos/hero.webp" alt="Creator working on her laptop">
+      <span class="hero-media-label">CREATORS, BUILT FOR BUSINESS</span>
+    </div>
+    <div class="hero-content" style="pointer-events:none">
       <div class="hero-kicker" style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid rgba(29,23,18,0.12);background:rgba(29,23,18,0.04);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:12px;color:#4a4038;letter-spacing:0.02em;margin-bottom:32px;white-space:nowrap">
         <span style="width:8px;height:8px;margin-left:4px;border-radius:50%;background:oklch(0.80 0.14 62);box-shadow:0 0 10px oklch(0.80 0.14 62)"></span>
-        Connecting the Socially Influential to Like-minded Brands
+        ANI TALENT
       </div>
-      <h1 class="hero-title" style="margin:0;font-weight:500;font-size:clamp(42px, 11vw, 168px);line-height:0.88;letter-spacing:-0.055em;text-wrap:balance">
+      <h1 class="hero-title" style="margin:0;font-weight:500;font-size:clamp(54px, 7.6vw, 108px);line-height:0.9;letter-spacing:-0.055em;text-wrap:balance">
         Where <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-0.03em;color:oklch(0.62 0.17 48)">Influence</span><br>Meets Strategy.
       </h1>
-      <p class="hero-copy" style="margin:32px auto 0;max-width:620px;font-size:18px;line-height:1.5;color:#6e635a;text-wrap:pretty"><span style="color:#1d1712">You built the audience. We’ll build the business around it.</span> ANI Talent is a full-service talent management agency representing creators and executing brand partnerships  with the structure, strategy, and professionalism your influence deserves.</p>
-      <div class="hero-actions" style="margin-top:36px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;pointer-events:auto">
+      <p class="hero-copy" style="margin:26px 0 0;max-width:620px;font-size:18px;line-height:1.5;color:#6e635a;text-wrap:pretty"><span style="color:#1d1712">You built the audience. We’ll build the business around it.</span> ANI Talent is a full-service talent management agency representing creators and executing brand partnerships with the structure, strategy, and professionalism your influence deserves.</p>
+      <div class="hero-actions" style="margin-top:32px;display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;pointer-events:auto">
         <a href="contact.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:999px;background:oklch(0.80 0.14 62);color:#1d1712;font-weight:500;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 40px oklch(0.80 0.14 62 / .25)">Partner With Us <span style="font-family:'Geist Mono'">↗</span></a>
-        <a href="contact.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:999px;border:1px solid rgba(29,23,18,0.18);background:rgba(29,23,18,0.03);backdrop-filter:blur(10px);font-weight:500;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Join as a creator</a>
       </div>
+    </div>
     </div>
     <div class="hero-hints" style="position:absolute;bottom:28px;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:0 20px;font-family:'Geist Mono';font-size:11px;color:#8a7e73;letter-spacing:0.08em;text-transform:uppercase">
       <span class="hero-hint-drag">Drag to rotate</span><span>Scroll ↓</span>
@@ -152,7 +174,10 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
           <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">Instagram</span>
           <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">TikTok</span>
           <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">YouTube</span>
-          <span style="padding:8px 14px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-size:14px">Podcasts</span>
+          <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">Facebook</span>
+          <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">Threads</span>
+          <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(29,23,18,0.14);font-size:14px">X</span>
+          <span style="padding:8px 14px;border-radius:999px;background:#1d1712;color:#fbf8f4;font-size:14px">Bluesky</span>
         </div>
         <div style="font-size:24px;font-weight:500;letter-spacing:-0.03em;line-height:1.15">Wherever your audience lives</div>
       </div>
@@ -161,48 +186,18 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
           <div style="font-family:'Geist Mono';font-size:12px;color:#8a7e73;letter-spacing:0.08em;margin-bottom:20px">04 — GLOBAL INFLUENCER NETWORK</div>
           <div style="font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-0.035em;line-height:1.05">Structure and professionalism, worldwide</div>
         </div>
-        <div style="height:180px;border-radius:18px;background:#fbf8f4;border:1px solid rgba(29,23,18,0.12);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px;padding:12px">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="display:grid;place-items:center;border-radius:12px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .2s"><img src="photos/social/instagram.svg" alt="Instagram" style="width:34px;height:34px"></a>
-          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="display:grid;place-items:center;border-radius:12px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .2s"><img src="photos/social/tiktok.svg" alt="TikTok" style="width:34px;height:34px"></a>
-          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="display:grid;place-items:center;border-radius:12px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .2s"><img src="photos/social/youtube.svg" alt="YouTube" style="width:34px;height:34px"></a>
-          <a href="https://www.snapchat.com/" target="_blank" rel="noopener noreferrer" aria-label="Snapchat" style="display:grid;place-items:center;border-radius:12px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .2s"><img src="photos/social/snapchat.svg" alt="Snapchat" style="width:34px;height:34px"></a>
-          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" style="display:grid;place-items:center;border-radius:12px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .2s"><img src="photos/social/pinterest.svg" alt="Pinterest" style="width:34px;height:34px"></a>
-          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" style="display:grid;place-items:center;border-radius:12px;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .2s"><img src="photos/social/x.svg" alt="X" style="width:34px;height:34px"></a>
+        <div style="height:180px;border-radius:18px;background:#fbf8f4;border:1px solid rgba(29,23,18,0.12);display:grid;place-items:center;padding:18px;text-align:center">
+          <div>
+            <div style="font-size:20px;font-weight:500;line-height:1.2">Multi-platforms, one team</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="talent" style="position:relative;z-index:2;padding:80px 0 140px">
-    <div data-reveal="1" style="max-width:1240px;margin:0 auto 48px;padding:0 24px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
-      <h2 style="margin:0;font-size:clamp(40px,5.5vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:0.95">Our <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;color:oklch(0.62 0.17 48)">creators</span></h2>
-      <div style="display:flex;gap:8px">
-        <button onClick="{{ scrollLeft }}" style="width:52px;height:52px;border-radius:50%;border:1px solid rgba(29,23,18,0.16);background:transparent;color:#1d1712;font-size:18px;cursor:pointer">←</button>
-        <button onClick="{{ scrollRight }}" style="width:52px;height:52px;border-radius:50%;border:none;background:#1d1712;color:#fbf8f4;font-size:18px;cursor:pointer">→</button>
-      </div>
-    </div>
-    <div ref="{{ railRef }}" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px, calc((100vw - 1192px) / 2));scrollbar-width:none;scroll-behavior:smooth">
-      <sc-for list="{{ talent }}" as="t" hint-placeholder-count="6">
-        <a href="contact.html" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="flex:0 0 clamp(260px, 26vw, 340px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#ffffff;border:1px solid rgba(29,23,18,0.08);transition:transform .4s cubic-bezier(.2,.8,.2,1)">
-          <div style="aspect-ratio:4/5;position:relative;overflow:hidden;background:linear-gradient(180deg,#f6eee5,#efe4d8)">
-            <img src="{{ t.img }}" alt="{{ t.name }} - {{ t.role }} creator" style="width:100%;height:100%;object-fit:cover;display:block">
-            <span style="position:absolute;top:14px;left:14px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);font-size:11px;color:oklch(0.62 0.17 48);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>{{ t.status }}</span>
-          </div>
-          <div style="padding:20px 22px 22px;display:flex;justify-content:space-between;align-items:end;gap:12px">
-            <div>
-              <div style="font-size:20px;font-weight:500;letter-spacing:-0.025em">{{ t.name }}</div>
-              <div style="color:#6e635a;font-size:14px;margin-top:4px">{{ t.role }}</div>
-            </div>
-            <div style="font-family:'Geist Mono';font-size:11px;color:#8a7e73;text-align:right">{{ t.city }}</div>
-          </div>
-        </a>
-      </sc-for>
-    </div>
-  </section>
-
   <section id="creators-expertise" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,60px) 20px clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
-    <div data-reveal="1" style="position:sticky;top:110px;order:0;border-radius:32px;overflow:hidden;aspect-ratio:1116/950;background:#efe4d8">
-      <img src="photos/expertise.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div data-reveal="1" style="position:sticky;top:110px;order:0;border-radius:32px;overflow:hidden;aspect-ratio:768/830;background:#efe4d8">
+      <img src="photos/creators.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
       <span style="position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>CREATORS</span>
     </div>
     <div style="display:grid;gap:28px">
@@ -213,33 +208,33 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
       <p data-reveal="1" style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-0.03em;line-height:1.15">Finally, someone in your corner.</p>
       <p data-reveal="1" style="margin:0;font-size:17px;line-height:1.65;color:#4a4038;text-wrap:pretty">When you sign with ANI Talent, you get a team that treats your platform like the business it is. Here’s what that looks like in practice:</p>
       <div style="display:grid">
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">01</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We manage your inbox</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">02</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We vet every brand.</span><span style="color:#6e635a;line-height:1.55">Not every brand deserves access to your audience. We evaluate every potential partner for alignment, budget seriousness, and long-term fit before anything reaches you.</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">03</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We negotiate on your behalf.</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">04</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We manage the deal start to finish.</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">05</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We think long-term</span></div>
-        </div>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We manage your inbox</summary>
+          <p>No more sifting through brand emails or copy-paste proposals. We field every inbound inquiry, filter out the noise, and bring you only the opportunities worth your attention.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We vet every brand</summary>
+          <p>Not every brand deserves access to your audience. We evaluate every potential partner for alignment, budget seriousness, and long-term fit before anything reaches you.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We negotiate on your behalf</summary>
+          <p>Rates, usage rights, deliverable timelines, and exclusivity clauses—we handle the back-and-forth so you're not underselling yourself or agreeing to terms that don't serve you.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We manage the deal start to finish</summary>
+          <p>Once a partnership is agreed, we oversee the entire execution: briefs, approvals, deadlines, revisions, and final payment. We make sure brands hold up their end, and that you hold yours.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We think long-term</summary>
+          <p>We're not here to stack one-off deals. We build lasting brand relationships that keep coming back, grow your rate over time, and position you as a serious professional in your space.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <section id="clients" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,60px) 20px clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
-    <div data-reveal="1" style="position:sticky;top:110px;order:{{ revOrder }};border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#efe4d8">
-      <img src="photos/brands.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div data-reveal="1" style="position:sticky;top:110px;order:{{ revOrder }};border-radius:32px;overflow:hidden;aspect-ratio:768/896;background:#efe4d8">
+      <img src="photos/brand-feature.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
       <span style="position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>BRANDS</span>
     </div>
     <div style="display:grid;gap:28px">
@@ -250,22 +245,22 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
       <p data-reveal="1" style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-0.03em;line-height:1.15">Partner with creators who convert.</p>
       <p data-reveal="1" style="margin:0;font-size:17px;line-height:1.65;color:#4a4038;text-wrap:pretty">We represent a curated roster of creators across niches and platforms. When you come to us, you’re not scrolling through a database hoping something sticks. You’re working with a team that already knows their talent inside and out and will tell you honestly who’s the right fit for your campaign.</p>
       <div style="display:grid">
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">01</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We match you with the right creator</span><span style="color:#6e635a;line-height:1.55">Based on your goals, your audience, and your budget  not just follower count.</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">02</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We handle all talent communication.</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">03</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We manage campaign execution.</span></div>
-        </div>
-        <div data-reveal="1" style-hover="background:#ffffff" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 14px;border-top:1px solid rgba(29,23,18,0.12);border-radius:4px;transition:background .3s">
-          <span style="font-family:'Geist Mono';font-size:12px;color:oklch(0.62 0.17 48);padding-top:6px">04</span>
-          <div style="display:grid;gap:8px"><span style="font-size:22px;font-weight:500;letter-spacing:-0.025em">We protect both sides.</span></div>
-        </div>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We match you with the right creator</summary>
+          <p>Based on your goals, your audience, and your budget—not just follower count.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We handle all talent communication</summary>
+          <p>No chasing, no delays. You have one point of contact and we make sure things move.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We manage campaign execution</summary>
+          <p>Briefs, timelines, content approvals, revisions, and delivery—all coordinated through us.</p>
+        </details>
+        <details class="expertise-item" data-reveal="1">
+          <summary>We protect both sides</summary>
+          <p>Clear agreements, defined deliverables, and professional accountability on both ends of the partnership.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -283,8 +278,8 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
       </div>
     </div>
     <footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 16px 24px;font-size:13px;color:#8a7e73;font-family:'Geist Mono'">
-      <span>© 2026 ANI Talent</span>
-      <div style="display:flex;gap:24px"><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" style="color:#8a7e73">LinkedIn</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" style="color:#8a7e73">Instagram</a><a href="mailto:privacy@anitalent.com" style="color:#8a7e73">Privacy</a></div>
+      <span>© 2027 ANI Talent</span>
+      <a href="mailto:hello@anitalent.com" style="color:#8a7e73">hello@anitalent.com</a>
     </footer>
   </section>
 
@@ -302,7 +297,7 @@ class Component extends DCLogic {
   renderVals() { return { ...this.baseVals(), ...this.uiVals() }; }
   state = { sent: false };
   rootRef = React.createRef(); glowRef = React.createRef(); canvasHost = React.createRef();
-  marqueeRef = React.createRef(); railRef = React.createRef();
+  marqueeRef = React.createRef();
   mouse = { x: 0, y: 0 };
 
   componentDidMount() {
@@ -465,7 +460,7 @@ class Component extends DCLogic {
   baseVals() {
     return {
       rootRef: this.rootRef, glowRef: this.glowRef, canvasHost: this.canvasHost,
-      marqueeRef: this.marqueeRef, railRef: this.railRef,
+      marqueeRef: this.marqueeRef,
       onMove: e => {
         this.mouse.x = e.clientX / innerWidth * 2 - 1; this.mouse.y = e.clientY / innerHeight * 2 - 1;
         const g = this.glowRef.current;
@@ -478,20 +473,10 @@ class Component extends DCLogic {
         const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
         el.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`; },
       untilt: e => { e.currentTarget.style.transform = ''; },
-      scrollLeft: () => this.railRef.current.scrollBy({ left: -360 }),
-      scrollRight: () => this.railRef.current.scrollBy({ left: 360 }),
       submit: e => { e.preventDefault(); this.setState({ sent: true }); },
       submitLabel: this.state.sent ? 'We’ll be in touch ✓' : 'Partner With Us',
       marquee: [...Array(2)].flatMap(() => ['Lifestyle', 'Beauty', 'Fashion', 'Fitness', 'Travel', 'Gaming', 'Food']),
       brands: ['amazon','cartoon','swiffer','mastercard','ford','disney','microsoft','p'].map(n => ({ name: n, src: 'brands/' + n + '.png' })),
-      talent: [
-        { name: 'Kai Chen', role: 'Lifestyle', city: 'INSTAGRAM', status: 'Represented', img: 'photos/creators/asian-male.jpg' },
-        { name: 'Nia Brooks', role: 'Beauty', city: 'TIKTOK', status: 'Represented', img: 'photos/creators/black-female.jpg' },
-        { name: 'Ethan Hale', role: 'Fitness', city: 'YOUTUBE', status: 'Represented', img: 'photos/creators/white-male.jpg' },
-        { name: 'Sophie Miller', role: 'Fashion', city: 'INSTAGRAM', status: 'Represented', img: 'photos/creators/white-female.jpg' },
-        { name: 'Kai Chen', role: 'Travel', city: 'TIKTOK', status: 'Represented', img: 'photos/creators/asian-male.jpg' },
-        { name: 'Nia Brooks', role: 'Gaming', city: 'TWITCH', status: 'Represented', img: 'photos/creators/black-female.jpg' }
-      ],
       steps: [
         { n: '01', title: 'Share your goals', body: 'Tell us about your brand, audience and campaign objectives.' },
         { n: '02', title: 'Meet your creators', body: 'We match you with like-minded creators from our network.' },
