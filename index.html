@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANI Talent | Creator Management & Brand Partnerships</title>
 <meta name="description" content="ANI Talent connects creators with like-minded brands through strategic partnerships, management, and campaign execution.">
+<link rel="icon" type="image/png" href="brand/logo.png">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,11 +19,25 @@ html,body{margin:0;background:#fbf8f4;color:#1d1712;font-family:Geist,system-ui,
 a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
 ::selection{background:oklch(0.80 0.14 62);color:#1d1712}
 .hero{min-height:720px}
-.hero-layout{width:min(1240px,100%);margin:0 auto;padding:120px 24px 80px;display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.08fr);gap:clamp(36px,6vw,88px);align-items:center}
-.hero-content{min-width:0;text-align:left!important;padding:0!important;max-width:none!important}
-.hero-media{position:relative;min-width:0;aspect-ratio:600/426;max-height:640px;border-radius:32px;overflow:hidden;background:#efe4d8;box-shadow:0 28px 80px rgba(80,48,20,.14)}
-.hero-media img{width:100%;height:100%;object-fit:contain;display:block}
+.hero-layout{width:min(1240px,100%);margin:0 auto;padding:120px 24px 80px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.82fr);grid-template-areas:"content media";gap:clamp(36px,6vw,88px);align-items:stretch}
+.hero-content{grid-area:content;display:flex;flex-direction:column;justify-content:center;min-width:0;text-align:left!important;padding:0!important;max-width:none!important}
+.hero-media{grid-area:media;position:relative;min-width:0;min-height:0;border-radius:32px;overflow:hidden;background:#efe4d8;box-shadow:0 28px 80px rgba(80,48,20,.14)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-media-label{position:absolute;left:18px;bottom:18px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);font-family:'Geist Mono';font-size:11px;letter-spacing:.06em}
+.partner-card{position:relative;overflow:hidden;border-radius:28px;background:oklch(0.80 0.14 62);color:#1d1712;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,44px);align-items:center}
+.partner-title{position:relative;margin:0;font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:-.06em;line-height:.96}
+.partner-actions{position:relative;display:grid;gap:12px;min-width:0}
+.partner-form{display:flex;gap:8px;padding:5px;border-radius:999px;background:#fbf8f4;width:100%}
+.partner-form input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#1d1712;font:inherit;font-size:16px;padding:0 14px}
+.partner-form button{border:0;border-radius:999px;background:#1d1712;color:#fbf8f4;padding:14px 18px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+.partner-note{font-family:'Geist Mono';font-size:11px;letter-spacing:.06em}
+.hero-orbs{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.hero-orb{position:absolute;display:block;width:clamp(14px,2vw,24px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4e8 0 8%,#e9a76b 46%,#d8864a 100%);box-shadow:0 8px 24px rgba(176,106,52,.16);animation:hero-orb-bounce 3.8s ease-in-out infinite}
+.hero-orb:nth-child(1){top:18%;left:2%;animation-delay:-.8s}
+.hero-orb:nth-child(2){top:28%;right:2%;width:clamp(12px,1.6vw,20px);animation-delay:-2.2s}
+.hero-orb:nth-child(3){top:34%;left:56%;width:clamp(10px,1.2vw,16px);animation-delay:-1.5s}
+.hero-orb:nth-child(4){bottom:12%;left:55%;width:clamp(14px,1.8vw,22px);animation-delay:-3s}
+@keyframes hero-orb-bounce{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-24px,0)}}
 .expertise-item{border-top:1px solid rgba(29,23,18,.12);border-radius:4px;transition:background .3s}
 .expertise-item:hover,.expertise-item[open]{background:#fff}
 .expertise-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 14px;font-size:20px;font-weight:500;letter-spacing:-.025em}
@@ -39,25 +54,27 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
 @keyframes menu-slide-down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){
   .hero{min-height:100svh;min-height:100dvh}
-  .hero-layout{grid-template-columns:1fr;padding:112px 20px 80px;gap:32px}
+  .hero-layout{grid-template-columns:1fr;grid-template-areas:"media" "content";padding:112px 20px 80px;gap:32px}
   .hero-content{width:100%;min-width:0;text-align:center!important}
-  .hero-media{width:min(100%,520px);justify-self:center;aspect-ratio:600/426;max-height:440px}
+  .hero-media{width:min(100%,520px);height:auto;min-height:0;aspect-ratio:4/3;max-height:440px}
+  .partner-card{grid-template-columns:1fr;padding:24px;gap:18px;border-radius:24px}
+  .partner-title{font-size:clamp(36px,9vw,54px)}
+  .partner-form button{padding:14px 18px;font-size:14px}
   .hero-kicker{white-space:normal!important;max-width:100%;justify-content:center;line-height:1.45;text-align:center}
   .hero-title{font-size:clamp(42px,11vw,84px)!important;line-height:.94!important;letter-spacing:-.06em!important}
   .hero-copy{font-size:clamp(15px,4.2vw,17px)!important;line-height:1.5!important;margin:24px auto 0!important}
   .hero-actions{margin-top:26px!important;flex-direction:column;align-items:stretch}
   .hero-actions a{justify-content:center}
-  .hero-hint-drag{display:none}
   .hero-hints{bottom:18px!important;justify-content:center!important}
 }
 @media(min-width:761px) and (max-width:1000px){
-  .hero-layout{grid-template-columns:minmax(280px,.8fr) minmax(0,1fr);gap:32px;padding-left:28px;padding-right:28px}
+  .hero-layout{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:32px;padding-left:28px;padding-right:28px}
 }
 @media(max-width:600px){
   .hero-header-cta{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .menu-toggle-line,.mobile-menu{animation:none!important;transition:none!important}
+  .menu-toggle-line,.mobile-menu,.hero-orb{animation:none!important;transition:none!important}
 }
 </style>
 </helmet>
@@ -98,17 +115,18 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
   </sc-if>
 
   <section id="top" class="hero" style="position:relative;display:grid;align-items:center;overflow:hidden">
-    <div ref="{{ canvasHost }}" style="position:absolute;inset:0;z-index:0;opacity:.22"></div>
-    <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center, transparent 35%, #fbf8f4 85%)"></div>
-    <div class="hero-layout" style="position:relative;z-index:2;pointer-events:none">
-    <div class="hero-media" style="pointer-events:auto">
-      <img src="photos/hero.webp" alt="Creator working on her laptop">
-      <span class="hero-media-label">CREATORS, BUILT FOR BUSINESS</span>
+    <div class="hero-orbs" aria-hidden="true">
+      <span class="hero-orb"></span>
+      <span class="hero-orb"></span>
+      <span class="hero-orb"></span>
+      <span class="hero-orb"></span>
     </div>
+    <div style="position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 35%, #fbf8f4 85%)"></div>
+    <div class="hero-layout" style="position:relative;z-index:2;pointer-events:none">
     <div class="hero-content" style="pointer-events:none">
       <div class="hero-kicker" style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid rgba(29,23,18,0.12);background:rgba(29,23,18,0.04);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:12px;color:#4a4038;letter-spacing:0.02em;margin-bottom:32px;white-space:nowrap">
         <span style="width:8px;height:8px;margin-left:4px;border-radius:50%;background:oklch(0.80 0.14 62);box-shadow:0 0 10px oklch(0.80 0.14 62)"></span>
-        ANI TALENT
+        Connecting the Socially Influential to Like-minded Brands
       </div>
       <h1 class="hero-title" style="margin:0;font-weight:500;font-size:clamp(54px, 7.6vw, 108px);line-height:0.9;letter-spacing:-0.055em;text-wrap:balance">
         Where <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-0.03em;color:oklch(0.62 0.17 48)">Influence</span><br>Meets Strategy.
@@ -116,11 +134,16 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
       <p class="hero-copy" style="margin:26px 0 0;max-width:620px;font-size:18px;line-height:1.5;color:#6e635a;text-wrap:pretty"><span style="color:#1d1712">You built the audience. We’ll build the business around it.</span> ANI Talent is a full-service talent management agency representing creators and executing brand partnerships with the structure, strategy, and professionalism your influence deserves.</p>
       <div class="hero-actions" style="margin-top:32px;display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;pointer-events:auto">
         <a href="contact.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:999px;background:oklch(0.80 0.14 62);color:#1d1712;font-weight:500;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 40px oklch(0.80 0.14 62 / .25)">Partner With Us <span style="font-family:'Geist Mono'">↗</span></a>
+        <a href="contact.html" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:999px;border:1px solid rgba(29,23,18,0.18);background:rgba(29,23,18,0.03);backdrop-filter:blur(10px);font-weight:500;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Join as a creator</a>
       </div>
     </div>
+    <div class="hero-media" style="pointer-events:auto">
+      <img src="photos/hero.jpg" alt="Creator working on her laptop">
+      <span class="hero-media-label">CREATORS, BUILT FOR BUSINESS</span>
     </div>
-    <div class="hero-hints" style="position:absolute;bottom:28px;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:0 20px;font-family:'Geist Mono';font-size:11px;color:#8a7e73;letter-spacing:0.08em;text-transform:uppercase">
-      <span class="hero-hint-drag">Drag to rotate</span><span>Scroll ↓</span>
+    </div>
+    <div class="hero-hints" style="position:absolute;bottom:28px;left:0;right:0;z-index:2;display:flex;justify-content:flex-end;padding:0 20px;font-family:'Geist Mono';font-size:11px;color:#8a7e73;letter-spacing:0.08em;text-transform:uppercase">
+      <span>Scroll ↓</span>
     </div>
   </section>
 
@@ -188,7 +211,8 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
         </div>
         <div style="height:180px;border-radius:18px;background:#fbf8f4;border:1px solid rgba(29,23,18,0.12);display:grid;place-items:center;padding:18px;text-align:center">
           <div>
-            <div style="font-size:20px;font-weight:500;line-height:1.2">Multi-platforms, one team</div>
+            <div style="font-size:clamp(64px,8vw,104px);font-weight:500;letter-spacing:-.08em;line-height:.9">7</div>
+            <div style="margin-top:12px;font-family:'Geist Mono';font-size:11px;color:#6e635a;letter-spacing:.06em">PLATFORMS, ONE TEAM</div>
           </div>
         </div>
       </div>
@@ -196,8 +220,8 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
   </section>
 
   <section id="creators-expertise" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,60px) 20px clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
-    <div data-reveal="1" style="position:sticky;top:110px;order:0;border-radius:32px;overflow:hidden;aspect-ratio:768/830;background:#efe4d8">
-      <img src="photos/creators.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
+    <div data-reveal="1" style="position:sticky;top:110px;order:0;border-radius:32px;overflow:hidden;aspect-ratio:1116/950;background:#efe4d8">
+      <img src="photos/creators.png" alt="Mother sharing a meal with her children" style="width:100%;height:100%;object-fit:cover;display:block">
       <span style="position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>CREATORS</span>
     </div>
     <div style="display:grid;gap:28px">
@@ -233,8 +257,8 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
   </section>
 
   <section id="clients" style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,60px) 20px clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
-    <div data-reveal="1" style="position:sticky;top:110px;order:{{ revOrder }};border-radius:32px;overflow:hidden;aspect-ratio:768/896;background:#efe4d8">
-      <img src="photos/brand-feature.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
+    <div data-reveal="1" style="position:sticky;top:110px;order:{{ revOrder }};border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#efe4d8">
+      <img src="photos/brands.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
       <span style="position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);font-family:'Geist Mono';font-size:11px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.80 0.14 62)"></span>BRANDS</span>
     </div>
     <div style="display:grid;gap:28px">
@@ -265,19 +289,19 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
     </div>
   </section>
 
-  <section id="join" style="position:relative;z-index:2;padding:0 16px 16px;display:grid;gap:clamp(28px,4vw,48px)">
-    <div data-reveal="1" style="position:relative;overflow:hidden;border-radius:36px;background:oklch(0.80 0.14 62);color:#1d1712;padding:clamp(48px,8vw,120px) clamp(24px,6vw,96px);display:grid;gap:40px">
-      <div style="position:absolute;right:-10%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.55), transparent 60%);filter:blur(30px)"></div>
-      <h2 style="position:relative;margin:0;font-size:clamp(46px,9vw,150px);font-weight:500;letter-spacing:-0.06em;line-height:0.86">Partner<br>with <span style="font-family:'Instrument Serif';font-style:italic;font-weight:400">us.</span></h2>
-      <div style="position:relative;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-        <form onSubmit="{{ submit }}" style="display:flex;gap:8px;padding:6px;border-radius:999px;background:#fbf8f4;width:min(100%, 520px)">
-          <input placeholder="you@brand.com" type="email" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#1d1712;font:inherit;font-size:16px;padding:0 18px">
-          <button type="submit" style="border:none;border-radius:999px;background:#1d1712;color:#fbf8f4;padding:16px 24px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap">{{ submitLabel }}</button>
+  <section id="join" style="position:relative;z-index:2;max-width:1272px;margin:0 auto;padding:0 16px;display:grid;gap:8px">
+    <div class="partner-card" data-reveal="1">
+      <div style="position:absolute;right:-10%;bottom:-40%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.55), transparent 60%);filter:blur(24px)"></div>
+      <h2 class="partner-title">Partner with us.</h2>
+      <div class="partner-actions">
+        <form class="partner-form" onSubmit="{{ submit }}">
+          <input placeholder="you@brand.com" type="email">
+          <button type="submit">{{ submitLabel }}</button>
         </form>
-        <span style="font-family:'Geist Mono';font-size:12px;letter-spacing:0.06em;white-space:nowrap">BRANDS &amp; CREATORS WELCOME</span>
+        <span class="partner-note">BRANDS &amp; CREATORS WELCOME</span>
       </div>
     </div>
-    <footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 16px 24px;font-size:13px;color:#8a7e73;font-family:'Geist Mono'">
+    <footer style="max-width:1240px;width:100%;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 16px 20px;font-size:13px;color:#8a7e73;font-family:'Geist Mono'">
       <span>© 2027 ANI Talent</span>
       <a href="mailto:hello@anitalent.com" style="color:#8a7e73">hello@anitalent.com</a>
     </footer>
@@ -286,7 +310,7 @@ a{color:#1d1712;text-decoration:none}a:hover{color:oklch(0.62 0.17 48)}
   <div style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0.05;mix-blend-mode:multiply;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;)"></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;blob&quot;,&quot;torus&quot;,&quot;particles&quot;],&quot;default&quot;:&quot;blob&quot;,&quot;tsType&quot;:&quot;'blob'|'torus'|'particles'&quot;,&quot;section&quot;:&quot;3D hero&quot;},&quot;intensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:2.5,&quot;step&quot;:0.1,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D hero&quot;},&quot;cursorGlow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Effects&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;cursorGlow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Effects&quot;}}">
 class Component extends DCLogic {
   uiState = { mobile: typeof innerWidth !== 'undefined' && innerWidth < 760, menu: false };
   uiMount() { this.onRz = () => { const m = innerWidth < 760; if (m !== this.uiState.mobile) { this.uiState.mobile = m; if (!m) this.uiState.menu = false; this.forceUpdate(); } }; addEventListener('resize', this.onRz); }
@@ -296,25 +320,18 @@ class Component extends DCLogic {
     revOrder: u.mobile ? 0 : 1, bentoSpan: u.mobile ? 'auto' : 'span 2' }; }
   renderVals() { return { ...this.baseVals(), ...this.uiVals() }; }
   state = { sent: false };
-  rootRef = React.createRef(); glowRef = React.createRef(); canvasHost = React.createRef();
+  rootRef = React.createRef(); glowRef = React.createRef();
   marqueeRef = React.createRef();
-  mouse = { x: 0, y: 0 };
 
   componentDidMount() {
     this.uiMount();
     this.initReveal();
     this.initMarquee();
-    this.initThree();
   }
   componentWillUnmount() {
     removeEventListener('resize', this.onRz);
-    cancelAnimationFrame(this.mq); cancelAnimationFrame(this.raf);
+    cancelAnimationFrame(this.mq);
     this.io && this.io.disconnect();
-    window.removeEventListener('resize', this.onResize);
-    this.renderer && this.renderer.dispose();
-  }
-  componentDidUpdate(prev) {
-    if (prev.shape !== this.props.shape && this.THREE) this.buildScene();
   }
 
   initReveal() {
@@ -347,122 +364,11 @@ class Component extends DCLogic {
     this.mq = requestAnimationFrame(step);
   }
 
-  async initThree() {
-    const THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
-    this.THREE = THREE;
-    const host = this.canvasHost.current; if (!host) return;
-    const r = this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    r.setPixelRatio(Math.min(2, devicePixelRatio));
-    r.setSize(host.clientWidth, host.clientHeight);
-    host.appendChild(r.domElement);
-    r.domElement.style.cssText = 'width:100%;height:100%;display:block;cursor:grab';
-    this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(40, host.clientWidth / host.clientHeight, 0.1, 100);
-    this.fit = () => { const a = host.clientWidth / host.clientHeight; this.camera.position.z = a < 1 ? Math.min(13, 7 / Math.max(a, 0.45) * 0.62) : 7; };
-    this.fit();
-    this.onResize = () => {
-      r.setSize(host.clientWidth, host.clientHeight);
-      this.camera.aspect = host.clientWidth / host.clientHeight; this.fit(); this.camera.updateProjectionMatrix();
-    };
-    window.addEventListener('resize', this.onResize);
-    let drag = null; this.rot = { x: 0, y: 0, vx: 0, vy: 0 };
-    r.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; r.domElement.style.cursor = 'grabbing'; });
-    addEventListener('pointerup', () => { drag = null; r.domElement.style.cursor = 'grab'; });
-    addEventListener('pointermove', e => {
-      if (!drag) return;
-      this.rot.vy += (e.clientX - drag.x) * 0.0006; this.rot.vx += (e.clientY - drag.y) * 0.0006;
-      drag = { x: e.clientX, y: e.clientY };
-    });
-    this.buildScene();
-    const clock = new THREE.Clock();
-    const loop = () => {
-      const t = clock.getElapsedTime();
-      const k = (this.props.intensity ?? 1);
-      const ro = this.rot; ro.y += ro.vy + 0.002; ro.x += ro.vx; ro.vx *= 0.94; ro.vy *= 0.94;
-      if (this.group) {
-        this.group.rotation.y = ro.y + this.mouse.x * 0.25;
-        this.group.rotation.x = ro.x + this.mouse.y * 0.2;
-        this.group.position.y = -scrollY * 0.0025;
-      }
-      if (this.mat) { this.mat.uniforms.uTime.value = t; this.mat.uniforms.uAmp.value = 0.32 * k; this.mat.uniforms.uMouse.value.set(this.mouse.x, this.mouse.y); }
-      if (this.sats) this.sats.forEach(m => { const d = m.userData; m.position.y = d.y + Math.sin(t * 0.6 + d.p) * 0.25; m.position.x = d.x + Math.cos(t * 0.4 + d.p) * 0.15; d.mat.uniforms.uTime.value = t + d.p; d.mat.uniforms.uAmp.value = 0.05 * d.s * k; });
-      if (this.points) { this.points.rotation.y = -t * 0.03; this.points.material.uniforms.uTime.value = t; }
-      r.render(this.scene, this.camera);
-      this.raf = requestAnimationFrame(loop);
-    };
-    loop();
-  }
-
-  buildScene() {
-    const THREE = this.THREE;
-    if (this.group) this.scene.remove(this.group);
-    const g = this.group = new THREE.Group(); this.mat = null; this.sats = null;
-    const shape = this.props.shape ?? 'blob';
-    const noise = `
-      vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
-      vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-0.85373472095314*r;}
-      float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
-      vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
-      i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
-      float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
-      vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
-      vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
-      vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
-      vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
-      vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
-      return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
-    if (shape !== 'particles') {
-      const geo = shape === 'torus' ? new THREE.TorusKnotGeometry(1.05, 0.38, 400, 64) : new THREE.IcosahedronGeometry(1.6, 128);
-      this.mat = new THREE.ShaderMaterial({
-        uniforms: { uTime: { value: 0 }, uAmp: { value: 0.32 }, uMouse: { value: new THREE.Vector2() } },
-        vertexShader: noise + `
-          uniform float uTime,uAmp;uniform vec2 uMouse;varying vec3 vN;varying vec3 vV;varying float vD;
-          void main(){float d=snoise(normal*1.4+vec3(uTime*.25,uMouse*.6));vD=d;
-            vec3 p=position+normal*d*uAmp;vec4 mv=modelViewMatrix*vec4(p,1.);
-            vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
-        fragmentShader: `
-          varying vec3 vN;varying vec3 vV;varying float vD;uniform float uTime;
-          void main(){float f=pow(1.-max(dot(vN,vV),0.),2.2);
-            vec3 org=vec3(1.,.62,.32);vec3 peach=vec3(1.,.82,.66);vec3 wht=vec3(1.,.985,.97);
-            vec3 c=mix(wht,peach,smoothstep(-.5,.9,vD));c=mix(c,org,f*.9);
-            c+=.06*sin(vec3(0.,2.,4.)+vD*6.+uTime)*f;gl_FragColor=vec4(c,1.);}`
-      });
-      g.add(new THREE.Mesh(geo, this.mat));
-      this.sats = [];
-      [[2.6,1.1,-0.5,0.38],[-2.7,-0.9,0.3,0.5],[1.9,-1.6,1.2,0.24],[-1.8,1.7,-1,0.3]].forEach(([x,y,z,s],i) => {
-        const sm = this.mat.clone(); sm.uniforms = THREE.UniformsUtils.clone(this.mat.uniforms); this.satMats = (this.satMats || []).concat(sm);
-        const m = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 48), sm); m.userData.mat = sm;
-        m.position.set(x,y,z); m.userData = { x, y, z, p: i * 1.7, mat: sm, s }; this.sats.push(m); g.add(m);
-      });
-    }
-    if (this.points) this.scene.remove(this.points);
-    const N = shape === 'particles' ? 9000 : 2600, pos = new Float32Array(N * 3), sz = new Float32Array(N);
-    for (let i = 0; i < N; i++) {
-      const rr = shape === 'particles' ? 1.6 + Math.random() * 0.5 : 2.4 + Math.random() * 2.4;
-      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
-      pos.set([rr * s * Math.cos(th), rr * u, rr * s * Math.sin(th)], i * 3); sz[i] = Math.random();
-    }
-    const pg = new THREE.BufferGeometry();
-    pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('aS', new THREE.BufferAttribute(sz, 1));
-    this.points = new THREE.Points(pg, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.NormalBlending,
-      uniforms: { uTime: { value: 0 } },
-      vertexShader: `attribute float aS;uniform float uTime;varying float vA;
-        void main(){vec3 p=position*(1.+.04*sin(uTime+aS*20.));vec4 mv=modelViewMatrix*vec4(p,1.);
-        vA=.35+.65*aS;gl_PointSize=(1.5+aS*2.5)*(6./-mv.z);gl_Position=projectionMatrix*mv;}`,
-      fragmentShader: `varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
-        gl_FragColor=vec4(mix(vec3(.96,.55,.25),vec3(1.,.75,.5),vA),(1.-d*2.)*vA*.7);}`
-    }));
-    (shape === 'particles' ? g : this.scene).add(this.points);
-    this.scene.add(g);
-  }
-
   baseVals() {
     return {
-      rootRef: this.rootRef, glowRef: this.glowRef, canvasHost: this.canvasHost,
+      rootRef: this.rootRef, glowRef: this.glowRef,
       marqueeRef: this.marqueeRef,
       onMove: e => {
-        this.mouse.x = e.clientX / innerWidth * 2 - 1; this.mouse.y = e.clientY / innerHeight * 2 - 1;
         const g = this.glowRef.current;
         if (g) { g.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; g.style.opacity = (this.props.cursorGlow ?? true) ? 1 : 0; }
       },

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact ANI Talent | Creators & Brands</title>
 <meta name="description" content="Contact ANI Talent to partner with creators or join as a talent.">
+<link rel="icon" type="image/png" href="brand/logo.png">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -73,30 +74,21 @@ input::placeholder,textarea::placeholder{color:#a39789}
       </div>
     </div>
 
-    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
       <form onSubmit="{{ submit }}" style="display:grid;gap:14px;padding:clamp(24px,3vw,40px);border-radius:32px;background:rgba(255,255,255,0.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(29,23,18,0.08);box-shadow:0 30px 80px rgba(120,70,20,0.10)">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
-          <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Full name<input required="" placeholder="Jane Doe" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"></label>
-          <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Email<input required="" type="email" placeholder="you@email.com" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Full name<input name="name" required="" placeholder="Jane Doe" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"></label>
+          <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Email<input name="email" required="" type="email" placeholder="you@email.com" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"></label>
         </div>
-        <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Main social handle<input placeholder="@yourhandle" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"></label>
+        <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Main social handle<input name="socialHandle" placeholder="@yourhandle" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"></label>
         <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">I am a<select name="audienceType" required="" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none"><option value="" disabled="" selected="">Select creator or brand</option><option value="creator">Creator</option><option value="brand">Brand</option></select></label>
-        <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Message<textarea rows="5" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none;resize:vertical"></textarea></label>
+        <label style="display:grid;gap:8px;font-size:14px;color:#6e635a">Message<textarea name="message" required="" rows="5" placeholder="Tell us a bit about what you're looking for" style="font:inherit;font-size:16px;color:#1d1712;padding:16px 18px;border-radius:16px;border:1px solid rgba(29,23,18,0.12);background:#ffffff;outline:none;resize:vertical"></textarea></label>
         <button type="submit" onMouseMove="{{ magnet }}" onMouseLeave="{{ unmagnet }}" style="margin-top:6px;border:none;border-radius:999px;padding:20px 28px;background:oklch(0.80 0.14 62);color:#1d1712;font:inherit;font-weight:500;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 40px oklch(0.80 0.14 62 / .35)">Send message <span style="font-family:'Geist Mono'">↗</span></button>
       </form>
-    </sc-if>
-    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-      <div style="display:grid;gap:16px;align-content:center;min-height:420px;padding:40px;border-radius:32px;background:#1d1712;color:#fbf8f4">
-        <span style="width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #ffffff, oklch(0.80 0.14 62))"></span>
-        <div style="font-size:40px;font-weight:500;letter-spacing:-0.04em;line-height:1">Thank you.</div>
-        <p style="margin:0;color:#c9bfb4;line-height:1.55;max-width:360px">We received your message and will get back to you at the email you provided.</p>
-        <button onClick="{{ reset }}" style="justify-self:start;margin-top:8px;border:1px solid rgba(251,248,244,0.2);background:transparent;color:#fbf8f4;border-radius:999px;padding:12px 20px;font:inherit;cursor:pointer">Send another</button>
-      </div>
-    </sc-if>
   </main>
 
   <footer style="position:relative;z-index:2;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 24px 28px;font-size:13px;color:#6e635a;border-top:1px solid rgba(29,23,18,0.1)">
     <span>ANITalent  - Influencer Talent Management Agency</span>
+    <a href="mailto:hello@anitalent.com" style="color:#6e635a">hello@anitalent.com</a>
     <span style="font-family:'Geist Mono'">© 2027 ANI Talent</span>
   </footer>
 </div>
@@ -110,7 +102,6 @@ class Component extends DCLogic {
     toggleMenu: () => { u.menu = !u.menu; this.forceUpdate(); }, closeMenu: () => { u.menu = false; this.forceUpdate(); },
     revOrder: u.mobile ? 0 : 1, bentoSpan: u.mobile ? 'auto' : 'span 2' }; }
   renderVals() { return { ...this.baseVals(), ...this.uiVals() }; }
-  state = { sent: false };
   orbA = React.createRef(); mouse = { x: 0, y: 0 };
   componentDidMount() {
     this.uiMount();
@@ -129,9 +120,26 @@ class Component extends DCLogic {
       magnet: e => { const el = e.currentTarget, b = el.getBoundingClientRect();
         el.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * 0.08}px,${(e.clientY - b.top - b.height / 2) * 0.3}px)`; },
       unmagnet: e => { e.currentTarget.style.transform = ''; },
-      notSent: !this.state.sent, sent: this.state.sent,
-      submit: e => { e.preventDefault(); this.setState({ sent: true }); },
-      reset: () => this.setState({ sent: false })
+      submit: e => {
+        e.preventDefault();
+        const values = new FormData(e.currentTarget);
+        const name = values.get('name');
+        const email = values.get('email');
+        const socialHandle = values.get('socialHandle') || 'Not provided';
+        const audienceType = values.get('audienceType');
+        const message = values.get('message');
+        const subject = encodeURIComponent(`ANI Talent inquiry from ${name}`);
+        const body = encodeURIComponent([
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Main social handle: ${socialHandle}`,
+          `I am a: ${audienceType}`,
+          '',
+          'Message:',
+          message
+        ].join('\n'));
+        window.location.href = `mailto:hello@anitalent.com?subject=${subject}&body=${body}`;
+      }
     };
   }
 }
